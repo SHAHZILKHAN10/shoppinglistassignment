@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loops and Functions Exercises</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+        .exercise-card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        h2 {
+            margin-top: 0;
+            color: #4a4a8a;
+        }
+        input {
+            padding: 8px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            padding: 8px 15px;
+            background-color: #4a4a8a;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #35356a;
+        }
+        .result {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #fcfcfc;
+            border-left: 4px solid #4a4a8a;
+            font-family: monospace;
+            white-space: pre-line; /* Keeps line breaks for the patterns and tables */
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Loops and Functions Assignment</h1>
+
+    <div class="exercise-card">
+        <h2>Exercise 1 – Multiplication Table</h2>
+        <input type="number" id="ex1-table" placeholder="Table Number">
+        <input type="number" id="ex1-times" placeholder="Number of Times">
+        <button onclick="generateTable()">Generate Table</button>
+        <div id="ex1-result" class="result">Result will appear here...</div>
+    </div>
+
+    <div class="exercise-card">
+        <h2>Exercise 2 – Even Numbers</h2>
+        <input type="number" id="ex2-num" placeholder="Enter a number">
+        <button onclick="showEvenNumbers()">Show Even Numbers</button>
+        <div id="ex2-result" class="result">Result will appear here...</div>
+    </div>
+
+    <div class="exercise-card">
+        <h2>Exercise 3 – Countdown</h2>
+        <input type="number" id="ex3-num" placeholder="Start number">
+        <button onclick="startCountdown()">Countdown</button>
+        <div id="ex3-result" class="result">Result will appear here...</div>
+    </div>
+
+    <div class="exercise-card">
+        <h2>Exercise 4 – Sum of Numbers</h2>
+        <input type="number" id="ex4-num" placeholder="Enter max number">
+        <button onclick="calculateSum()">Calculate Sum</button>
+        <div id="ex4-result" class="result">Result will appear here...</div>
+    </div>
+
+    <div class="exercise-card">
+        <h2>Exercise 5 – Number Pattern</h2>
+        <input type="number" id="ex5-num" placeholder="Enter rows">
+        <button onclick="generatePattern()">Generate Pattern</button>
+        <div id="ex5-result" class="result">Result will appear here...</div>
+    </div>
+
+    <script>
+        // Exercise 1: Multiplication Table
+        function generateTable() {
+            const tableNum = parseInt(document.getElementById('ex1-table').value);
+            const times = parseInt(document.getElementById('ex1-times').value);
+            let resultDiv = document.getElementById('ex1-result');
+            
+            if (isNaN(tableNum) || isNaN(times)) {
+                resultDiv.innerHTML = "Please enter valid numbers.";
+                return;
+            }
+
+            let output = "";
+            for (let i = 1; i <= times; i++) {
+                output += `${tableNum} x ${i} = ${tableNum * i}\n`;
+            }
+            resultDiv.innerHTML = output;
+        }
+
+        // Exercise 2: Even Numbers
+        function showEvenNumbers() {
+            const maxNum = parseInt(document.getElementById('ex2-num').value);
+            let resultDiv = document.getElementById('ex2-result');
+            
+            if (isNaN(maxNum)) {
+                resultDiv.innerHTML = "Please enter a valid number.";
+                return;
+            }
+
+            let output = "";
+            for (let i = 1; i <= maxNum; i++) {
+                if (i % 2 === 0) {
+                    output += i + " ";
+                }
+            }
+            resultDiv.innerHTML = output || "No even numbers found.";
+        }
+
+        // Exercise 3: Countdown
+        function startCountdown() {
+            const startNum = parseInt(document.getElementById('ex3-num').value);
+            let resultDiv = document.getElementById('ex3-result');
+            
+            if (isNaN(startNum)) {
+                resultDiv.innerHTML = "Please enter a valid number.";
+                return;
+            }
+
+            let output = "";
+            for (let i = startNum; i >= 1; i--) {
+                output += i + " ";
+            }
+            resultDiv.innerHTML = output || "Number must be 1 or higher.";
+        }
+
+        // Exercise 4: Sum of Numbers
+        function calculateSum() {
+            const maxNum = parseInt(document.getElementById('ex4-num').value);
+            let resultDiv = document.getElementById('ex4-result');
+            
+            if (isNaN(maxNum)) {
+                resultDiv.innerHTML = "Please enter a valid number.";
+                return;
+            }
+
+            let sum = 0;
+            for (let i = 1; i <= maxNum; i++) {
+                sum += i;
+            }
+            resultDiv.innerHTML = "The total sum is: " + sum;
+        }
+
+        // Exercise 5: Number Pattern
+        function generatePattern() {
+            const rows = parseInt(document.getElementById('ex5-num').value);
+            let resultDiv = document.getElementById('ex5-result');
+            
+            if (isNaN(rows)) {
+                resultDiv.innerHTML = "Please enter a valid number.";
+                return;
+            }
+
+            let output = "";
+            for (let i = 1; i <= rows; i++) {
+                for (let j = 1; j <= i; j++) {
+                    output += j;
+                }
+                output += "\n";
+            }
+            resultDiv.innerHTML = output;
+        }
+    </script>
+</body>
+</html>
